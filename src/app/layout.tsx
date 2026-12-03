@@ -37,13 +37,10 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  // "default" is used as-is for routes that set no title of their own
-  // (the home page) - it does NOT run through "template". Routes that set
-  // title: "X" get "X | Label AshB" via the template. Never set the home
-  // page's title to "Label AshB" explicitly, or it doubles to
-  // "Label AshB | Label AshB".
+  // The homepage uses the default title verbatim; it does not run through
+  // "template". Child routes with their own title still get "X | Label AshB".
   title: {
-    default: "Label AshB",
+    default: "Handcrafted Linen Dresses & Co-ords | Label AshB",
     template: "%s | Label AshB",
   },
   description:

@@ -212,9 +212,35 @@ export default async function Home() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
     name: facts.brand.name,
     url: SITE_URL,
     description: facts.brand.shortDescription,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: facts.brand.name,
+    url: SITE_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/label-ashb-logo.png`,
+    },
+    description: facts.brand.shortDescription,
+    sameAs: [facts.social.instagram],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: facts.contact.phone,
+      email: facts.contact.email,
+      areaServed: {
+        "@type": "Country",
+        name: "India",
+      },
+    },
   };
 
   return (
@@ -225,6 +251,7 @@ export default async function Home() {
         className="labelashb-grain flex flex-1 flex-col bg-labelashb-ivory"
       >
         <JsonLd data={websiteJsonLd} />
+        <JsonLd data={organizationJsonLd} />
 
         <section className="relative flex flex-col border-b border-labelashb-border px-6 sm:px-8 md:min-h-[min(760px,max(28rem,calc(100svh-10rem)))] md:overflow-hidden md:px-0">
           <HeroCarousel slides={heroSlides} fullSlides={heroFullSlides} />
@@ -238,7 +265,7 @@ export default async function Home() {
                 Handmade in Gurgaon, India
               </p>
               <h1 className="font-labelashb-serif mt-4 text-labelashb-display text-labelashb-ink md:text-[clamp(2.5rem,1.2rem+3.5vw,4.5rem)] md:text-labelashb-accent-foreground">
-                Quietly confident.
+                Handcrafted clothing for quiet confidence
               </h1>
               <span aria-hidden="true" className="mt-5 block h-px w-14 bg-labelashb-olive-light md:bg-labelashb-gold" />
               <p className="mt-5 max-w-lg text-labelashb-body-lg text-labelashb-ink-soft md:text-labelashb-accent-foreground">
