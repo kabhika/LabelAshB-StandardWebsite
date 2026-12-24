@@ -62,7 +62,7 @@ export function HorizontalImageScroller(props: HorizontalImageScrollerProps) {
                   alt={image.alt}
                   fill
                   sizes="(min-width: 768px) 30vw, 24rem"
-                  className={image.frame === "product" ? "object-contain" : "object-cover"}
+                  className={image.frame === "product" ? "object-cover object-top" : "object-cover"}
                 />
               </div>
             </div>
@@ -98,7 +98,7 @@ export function HorizontalImageScroller(props: HorizontalImageScrollerProps) {
                 alt={image.alt}
                 fill
                 sizes="(min-width: 640px) 24rem, 18rem"
-                className={image.frame === "product" ? "object-contain" : "object-cover"}
+                className={image.frame === "product" ? "object-cover object-top" : "object-cover"}
               />
             </div>
           </div>

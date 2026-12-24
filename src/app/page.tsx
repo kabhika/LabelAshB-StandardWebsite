@@ -473,7 +473,7 @@ export default async function Home() {
                       alt={whyUsImage.altText || whyUsProduct?.title || ""}
                       fill
                       sizes="(min-width: 768px) 40vw, 100vw"
-                      className="object-contain"
+                      className="object-cover object-top"
                     />
                   </div>
                 </div>

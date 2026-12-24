@@ -31,7 +31,7 @@ export function ProductCardGallery({
         alt={images[0].altText || alt}
         fill
         sizes="(min-width: 1536px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-        className="object-contain"
+        className="object-cover object-top"
       />
       {second && (
         <Image
@@ -41,7 +41,7 @@ export function ProductCardGallery({
           fill
           sizes="(min-width: 1536px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           loading="lazy"
-          className="bg-labelashb-ground-alt object-contain opacity-0 transition-opacity duration-500 ease-out motion-reduce:transition-none group-hover:opacity-100 group-focus-within:opacity-100"
+          className="bg-labelashb-ground-alt object-cover object-top opacity-0 transition-opacity duration-500 ease-out motion-reduce:transition-none group-hover:opacity-100 group-focus-within:opacity-100"
         />
       )}
     </>
