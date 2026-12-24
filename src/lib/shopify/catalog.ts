@@ -17,6 +17,7 @@ import { supabaseCatalog } from "@/lib/supabase/client";
 import {
   PRODUCT_IMAGE_OVERRIDES,
   authoritativeProductImages,
+  storefrontImageUrl,
 } from "@/lib/shopify/product-images";
 import { applyDescriptionPatches } from "@/lib/shopify/description-text";
 
@@ -130,7 +131,7 @@ function normalizeRow(row: ProductRow): NormalizedProduct {
   // overrides (whose URLs are repo-local) or the DB rows in position
   // order. DB alt text is preserved by URL match on the DB path.
   const dbAltByUrl = new Map(
-    row.product_images.map((img) => [img.url, img.alt_text]),
+    row.product_images.map((img) => [storefrontImageUrl(row.handle, img.url), img.alt_text]),
   );
   const isOverride = Boolean(PRODUCT_IMAGE_OVERRIDES[row.handle]);
   const images = authoritativeProductImages(row.handle, row.product_images).map(

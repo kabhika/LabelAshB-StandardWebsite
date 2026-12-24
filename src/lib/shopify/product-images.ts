@@ -68,6 +68,22 @@ export const PRODUCT_IMAGE_OVERRIDES: Record<string, string[]> = {
 
 export { lookbook, numbered };
 
+// Match only the narrow originals. Keep the seated shot and future uploads.
+const ivoryPortraits: Record<string, string> = {
+  "01-front-c6f09ab1453d.jpg": "01-front.webp",
+  "02-back-14e9a8c3a32e.jpg": "02-back.webp",
+  "03-side-78327c591e71.jpg": "03-side.webp",
+  "04-three-quarter-db6e32ac22fc.jpg": "04-three-quarter.webp",
+};
+
+export function storefrontImageUrl(handle: string | null | undefined, url: string) {
+  if (handle !== "ivory-column-linen-button-dress") return url;
+  const file = url.split("?")[0].split("/").pop() ?? "";
+  return Object.hasOwn(ivoryPortraits, file)
+    ? `/collection/${handle}/${ivoryPortraits[file]}`
+    : url;
+}
+
 // Every image that should represent the product, best first. Overrides
 // win wholesale (they exist precisely because the DB rows are wrong or
 // stale for that product); otherwise the DB rows in `position` order -
@@ -90,7 +106,7 @@ export function authoritativeProductImages(
       const bFront = frontView.test(b.url) ? 0 : 1;
       return aFront - bFront || (a.position ?? 0) - (b.position ?? 0);
     })
-    .map((img) => img.url);
+    .map((img) => storefrontImageUrl(handle, img.url));
 }
 
 // The one image a cart line / order item should show. null when nothing
