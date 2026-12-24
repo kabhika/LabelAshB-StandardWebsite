@@ -217,7 +217,15 @@ export async function POST(request: Request) {
       receipt: order.order_number,
       notes: { supabase_order_id: order.id },
     });
-  } catch {
+  } catch (err) {
+    // Keep Razorpay's reason in the server logs. No keys or customer data.
+    const e = err as { statusCode?: number; error?: { code?: string; description?: string }; message?: string };
+    console.error("razorpay order create failed", {
+      orderNumber: order.order_number,
+      status: e?.statusCode,
+      code: e?.error?.code,
+      description: e?.error?.description ?? e?.message,
+    });
     return NextResponse.json(
       { error: "Could not start payment. Please try again." },
       { status: 500 },
@@ -230,6 +238,7 @@ export async function POST(request: Request) {
     .eq("id", order.id);
 
   if (updateError) {
+    console.error("could not save razorpay order id", { orderNumber: order.order_number, code: updateError.code });
     return NextResponse.json(
       { error: "Could not start payment. Please try again." },
       { status: 500 },
