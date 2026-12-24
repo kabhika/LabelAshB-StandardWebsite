@@ -368,13 +368,13 @@ export default async function Home() {
 
           <section className="px-6 sm:px-8 lg:px-10" aria-labelledby="custom-dress-heading">
             <div className="labelashb-shell grid overflow-hidden bg-labelashb-ground-alt md:grid-cols-2">
-              <div className="relative min-h-80 md:min-h-[480px]">
+              <div className="relative aspect-4/5 sm:aspect-3/2 md:aspect-auto md:min-h-[480px] md:before:block md:before:aspect-3/2">
                 <Image
-                  src="/campaign/custom-dress-look.png"
-                  alt="Ivory dress photographed as inspiration for a personal Label AshB look"
+                  src="/campaign/ivory-wide.webp"
+                  alt="Full-length view of the Ivory Column Linen Button Dress"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-top"
+                  className="object-cover"
                 />
               </div>
               <div className="flex flex-col items-start justify-center px-7 py-12 sm:px-12 md:py-16 lg:px-16">
